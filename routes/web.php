@@ -3,17 +3,20 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\SaleController;
+
+Auth::routes();
 
 Route::get('/index', [ProductController::class, 'index'])->name('index');
 
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
 
 Route::get('/mypage', [App\Http\Controllers\UserController::class, 'Mypage'])->name('mypage');
+
 // お問い合わせページ
-Route::get('/contact', function () {
-    return view('contact');
-})->name('contact');
-Auth::routes();
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
 
@@ -31,3 +34,6 @@ Route::middleware('auth')->group(function () {//ログインユーザーだけ�
     Route::get('/account/edit', [UserController::class, 'edit'])->name('account.edit');
     Route::patch('/account', [UserController::class, 'update'])->name('account.update');
 });
+
+Route::get('/products/{product}/purchase', [SaleController::class, 'create'])->name('purchase.create');
+Route::post('/products/{product}/purchase', [SaleController::class, 'store'])->name('purchase.store');

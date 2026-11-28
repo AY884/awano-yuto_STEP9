@@ -11,6 +11,7 @@ class ProductController extends Controller
     {
         return view('seller_product.create');
     }
+    //create.blade.phpのフォームが送信されたとき$requestが作られて$requestに情報が格納される
     public function store(Request $request)
     {
         //バリデーション

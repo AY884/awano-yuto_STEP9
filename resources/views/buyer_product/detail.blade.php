@@ -21,8 +21,10 @@
         <p>会社：{{ $product->user->name ?? 'TNG' }}</p>
         
         <div style="margin-top: 20px;">
-            {{-- カートに追加するボタン（必要に応じてform等にする） --}}
-            <button type="button" class="btn btn-primary">カートに追加する</button>
+            <form action="{{ route('purchase.create', $product->id) }}" method="GET">
+                @csrf
+                <button type="submit" class="btn btn-primary">カートに追加する</button>
+            </form>
             
             {{-- 戻るボタン --}}
             <a href="{{ route('products.index') }}" class="btn btn-secondary">戻る</a>

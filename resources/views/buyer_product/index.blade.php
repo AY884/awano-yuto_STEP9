@@ -3,6 +3,11 @@
 @section('title', '商品一覧 - Cytech EC')
 
 @section('content')
+    @if (session('status'))
+        <div class="alert alert-success">
+            {{ session('status') }}
+        </div>
+    @endif
     <h2>商品一覧ページ</h2>
     
     <ul>
