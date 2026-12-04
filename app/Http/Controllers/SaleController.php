@@ -36,11 +36,11 @@ class SaleController extends Controller
                 'integer'  => ':attributeは整数で入力してください。',
                 'min'      => ':attributeは:min個以上で入力してください。',
             ],
-            [
+            [//:attribute は「ここに項目名が入るよ」という目印で、3つ目の配列では「実際の項目名 'quantity' と日本語 '購入個数' を結びつける」と覚える
                 'quantity' => '購入個数',
             ]
         );
-
+        // 検証済みデータ（$validated_data）から購入個数（'quantity'）を取り出し、整数（int）に変換して $purchase_quantity に代入する
         $purchase_quantity = (int) $validated_data['quantity'];
 
         if ($product->stock <= 0) {
@@ -55,15 +55,18 @@ class SaleController extends Controller
                 ->withErrors(['quantity' => '購入個数が残り在庫数を超えています。']);
         }
 
+        //トランザクション処理で在庫の矛盾を防ぐ
+        //function () { ... }（無名関数 / クロージャー）は、自分の外で作られた変数をそのままでは使えません。
+        //そのため、use ($product, $purchase_quantity) と書くことで、外にある対象商品（$product）と購入個数（$purchase_quantity）を関数の中へ持ち込めるようにしている。
         DB::transaction(function () use ($product, $purchase_quantity) {
-            // コーディング規約に従い、DB操作はModel側のメソッドを呼び出す
+            //Product モデルに用意された decreaseStock メソッドを呼び出し、
+            //「どの商品（$product->id）の在庫を、いくつ（$purchase_quantity）減らすか」を渡して在庫を減らしている
             Product::decreaseStock($product->id, $purchase_quantity);
 
             Sale::createSaleRecord([
                 'user_id'    => Auth::id(),
                 'product_id' => $product->id,
                 'quantity'   => $purchase_quantity,
-                'price'      => $product->price,
             ]);
         });
 

@@ -17,6 +17,8 @@
         </div>
         
         <p>金額：¥{{ number_format($product->price) }}</p>
+
+        <p>残り：{{ $product->stock }}</p>
         {{-- 会社名表示の例（リレーションやカラム名に合わせて調整してください） --}}
         <p>会社：{{ $product->user->name ?? 'TNG' }}</p>
         
