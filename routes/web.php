@@ -12,7 +12,7 @@ Route::get('/index', [ProductController::class, 'index'])->name('index');
 
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
 
-Route::get('/mypage', [App\Http\Controllers\UserController::class, 'Mypage'])->name('mypage');
+Route::get('/mypage', [App\Http\Controllers\UserController::class, 'mypage'])->name('mypage');
 
 // お問い合わせページ
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
