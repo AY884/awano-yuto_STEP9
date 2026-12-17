@@ -37,3 +37,5 @@ Route::middleware('auth')->group(function () {//ログインユーザーだけ�
 
 Route::get('/products/{product}/purchase', [SaleController::class, 'create'])->name('purchase.create');
 Route::post('/products/{product}/purchase', [SaleController::class, 'store'])->name('purchase.store');
+
+Route::patch('/products/{product}', [ProductController::class, 'update'])->name('products.update');

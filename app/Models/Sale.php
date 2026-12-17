@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Product;
 
 class Sale extends Model
 {
@@ -19,5 +20,11 @@ class Sale extends Model
             'product_id' => $data['product_id'],
             'quantity'   => $data['quantity'],
         ]);
+    }
+
+    // 購入履歴（Sale）から紐づく商品（Product）を取得するリレーション
+    public function product()
+    {
+        return $this->belongsTo(Product::class);
     }
 }

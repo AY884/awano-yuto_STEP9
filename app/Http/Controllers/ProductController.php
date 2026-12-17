@@ -66,8 +66,9 @@ class ProductController extends Controller
         return view('seller_product.show', compact('product'));
     }
 
-    public function edit(Product $product)
+    public function edit($id)
     {
+        $product = Product::find($id);
         return view('seller_product.edit', compact('product'));
     }
 
@@ -83,4 +84,16 @@ class ProductController extends Controller
 
         return redirect()->route('mypage')->with('success', '商品を削除しました。');
     }
+    public function update(Request $request, Product $product)
+    {
+        $data = $request->only([
+        'product_name',
+        'price',
+        'description',
+        'stock',
+        ]);
+
+        $product->update($data);
+        return redirect()->route('mypage')->with('success', '商品を編集しました。');
+    }   
 }
