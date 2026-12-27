@@ -1,3 +1,8 @@
+@extends('layouts.app')
+
+@section('title', 'お問い合わせ - Cytech EC')
+
+@section('content')
 <div class="container mt-4">
     <h1 class="mb-4">お問い合わせフォーム</h1>
 
@@ -17,13 +22,13 @@
         <div class="mb-3">
             <label for="name" class="form-label">名前</label>
             <input type="text" id="name" name="name" class="form-control"
-            value="{{ old('name', Auth::user()->name_kanji ?? '') }}">
+            value="{{ old('name', Auth::user()?->name_kanji ?? '') }}">
         </div>
 
         <div class="mb-3">
             <label for="email" class="form-label">メールアドレス</label>
             <input type="email" id="email" name="email" class="form-control"
-            value="{{ old('email', Auth::user()->email ?? '') }}">
+            value="{{ old('email', Auth::user()?->email ?? '') }}">
         </div>
 
         <div class="mb-3">
@@ -33,7 +38,8 @@
 
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-primary">送信</button>
-            <a href="{{ route('mypage') }}" class="btn btn-secondary">戻る</a>
+            <a href="{{ route('products.index') }}" class="btn btn-secondary">戻る</a>
         </div>
     </form>
 </div>
+@endsection

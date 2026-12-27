@@ -8,6 +8,16 @@
 <div class="product_edit">
     <h1 class="product_edit__title">出品商品編集</h1>
 
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="{{ route('products.update', ['product' => $product->id]) }}" method="post" enctype="multipart/form-data">
         @csrf
         @method('patch')
@@ -36,15 +46,15 @@
             <div class="product_edit__image-row">
                 <span class="product_edit__form-label">商品画像</span>
 
-                @if (!empty($product->image))
-                    <img src="{{ asset('storage/' . $product->image) }}" alt="商品画像" class="product_edit__image-preview">
+                @if (!empty($product->img_path))
+                    <img src="{{ asset('storage/' . $product->img_path) }}" alt="商品画像" class="product_edit__image-preview">
                 @endif
 
                 <input type="file" name="image" id="image" class="product_edit__form-file">
             </div>
 
             <div class="product_edit__actions">
-                <a href="{{ url()->previous() }}" class="product_edit__back-btn">戻る</a>
+                <a href="{{ route('products.show', $product->id) }}" class="product_edit__back-btn">戻る</a>
                 <button type="submit" class="product_edit__submit-btn">更新</button>
             </div>
         </div>

@@ -15,6 +15,8 @@ class SaleController extends Controller
      */
     public function create(Product $product)
     {
+        $product->load(['company', 'user.company']);
+
         return view('buyer_product.purchase', [
             'product' => $product,
         ]);

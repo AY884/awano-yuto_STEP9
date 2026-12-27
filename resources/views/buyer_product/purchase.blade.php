@@ -25,13 +25,13 @@
         <p class="purchase_page__info">商品名：{{ $product->product_name }}</p>
         <p class="purchase_page__info">説明：{{ $product->description }}</p>
 
-        @if (!empty($product->image_path))
+        @if (!empty($product->img_path))
             <div class="purchase_page__image-box">
-                <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->product_name }}" class="purchase_page__image">
+                <img src="{{ asset('storage/' . $product->img_path) }}" alt="{{ $product->product_name }}" class="purchase_page__image">
             </div>
         @endif
 
-        <form action="{{ route('purchase.store', $product->id) }}" method="POST" class="purchase_page__form">
+        <form action="{{ route('purchase.store', $product->id) }}" method="POST" class="purchase_page__form" onsubmit="return confirm('購入しますか？');">
             @csrf
 
             <div class="purchase_page__quantity-box">
@@ -50,7 +50,7 @@
 
             <p class="purchase_page__info">金額：¥{{ number_format($product->price) }}</p>
             <p class="purchase_page__info">残り：{{ $product->stock }}</p>
-            <p class="purchase_page__info">会社：{{ $product->company_name ?? optional($product->user)->name }}</p>
+            <p class="purchase_page__info">会社：{{ $product->companyName() }}</p>
 
             <div class="purchase_page__actions">
                 <button

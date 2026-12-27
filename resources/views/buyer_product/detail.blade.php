@@ -26,14 +26,25 @@
             </div>
 
             <p class="buyer-product-detail__meta">金額：¥{{ number_format($product->price) }}</p>
-            <p class="buyer-product-detail__meta">会社：{{ $product->user->name ?? 'TNG' }}</p>
+            <p class="buyer-product-detail__meta">会社：{{ $product->companyName() }}</p>
 
-            {{-- いいね機能がある場合はここにボタン/コンポーネントを配置 --}}
-            <div class="buyer-product-detail__like">♥</div>
+            <div class="buyer-product-detail__like">
+                @auth
+                    <form action="{{ route('products.like', $product->id) }}" method="POST">
+                        @csrf
+                        <button
+                            type="submit"
+                            class="buyer-product-detail__like-btn {{ $is_liked ? 'buyer-product-detail__like-btn--active' : '' }}"
+                            aria-label="{{ $is_liked ? 'お気に入りを解除する' : 'お気に入りに追加する' }}"
+                        >♥</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="buyer-product-detail__like-btn" aria-label="ログインしてお気に入りに追加する">♥</a>
+                @endauth
+            </div>
 
             <div class="buyer-product-detail__actions">
                 <form action="{{ route('purchase.create', $product->id) }}" method="GET">
-                    @csrf
                     <button type="submit" class="buyer-product-detail__btn-cart">カートに追加する</button>
                 </form>
 

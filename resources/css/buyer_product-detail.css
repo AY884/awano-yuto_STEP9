@@ -48,6 +48,25 @@
     line-height: 1;
 }
 
+.buyer-product-detail__like form {
+    margin: 0;
+}
+
+.buyer-product-detail__like-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #c8c8c8;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.buyer-product-detail__like-btn--active {
+    color: #e53935;
+}
+
 .buyer-product-detail__actions {
     display: flex;
     align-items: center;

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -31,7 +32,14 @@ class ContactController extends Controller
             ]
         );
 
-        // ここにDB保存やメール送信などの処理を追加します
+        Mail::raw(
+            "名前: {$validated['name']}\nメールアドレス: {$validated['email']}\n\n{$validated['message']}",
+            function ($mail_message) use ($validated) {
+                $mail_message->to(config('mail.from.address'))
+                    ->replyTo($validated['email'], $validated['name'])
+                    ->subject('お問い合わせ');
+            }
+        );
 
         return redirect()
             ->route('index')
