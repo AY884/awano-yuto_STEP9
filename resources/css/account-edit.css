@@ -1,0 +1,60 @@
+.account_edit {
+    max-width: 600px;
+    margin: 24px auto 0;
+}
+
+.account_edit__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 24px;
+}
+
+.account_edit__form-item {
+    margin-bottom: 18px;
+}
+
+.account_edit__form-label {
+    display: block;
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.account_edit__form-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 15px;
+    color: #222222;
+    background-color: #ffffff;
+}
+
+.account_edit__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.account_edit__back-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    background-color: #6c757d;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.account_edit__submit-btn {
+    padding: 9px 16px;
+    background-color: #0d6efd;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}

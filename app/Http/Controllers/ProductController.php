@@ -64,8 +64,7 @@ class ProductController extends Controller
         $products = Product::searchForBuyer(
             $request->input('keyword'),
             $request->input('min_price'),
-            $request->input('max_price'),
-            auth()->id()
+            $request->input('max_price')
         );
 
         return view('buyer_product.index', compact('products'));

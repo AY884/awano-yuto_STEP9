@@ -40,13 +40,9 @@ class Product extends Model
     /**
      * 購入者向けの商品一覧を取得する
      */
-    public static function searchForBuyer(?string $keyword, $min_price, $max_price, ?int $buyer_user_id)
+    public static function searchForBuyer(?string $keyword, $min_price, $max_price)
     {
         $product_query = static::query()->orderBy('id', 'asc');
-
-        if ($buyer_user_id) {
-            $product_query->where('user_id', '!=', $buyer_user_id);
-        }
 
         if ($keyword !== null && $keyword !== '') {
             $product_query->where('product_name', 'like', '%' . $keyword . '%');

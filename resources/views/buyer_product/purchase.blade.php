@@ -4,8 +4,7 @@
 @section('title', '購入画面 - Cytech EC')
 
 @push('styles')
-    {{-- コーディング規約に従い、スタイルは外部CSSファイルを作成して読み込みます --}}
-    <link rel="stylesheet" href="{{ asset('css/purchase.css') }}">
+    @vite('resources/css/purchase.css')
 @endpush
 
 @section('content')

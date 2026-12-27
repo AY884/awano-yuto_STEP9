@@ -1,0 +1,80 @@
+.purchase_page {
+    max-width: 780px;
+    margin: 40px auto 72px;
+    padding: 0 24px;
+    color: #222222;
+}
+
+.purchase_page__title {
+    font-size: 40px;
+    font-weight: 400;
+    margin: 0 0 32px;
+}
+
+.purchase_page__alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.purchase_page__info {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.purchase_page__image-box {
+    margin: 28px 0 32px;
+}
+
+.purchase_page__image {
+    max-width: 420px;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.purchase_page__quantity-box {
+    margin: 16px 0;
+}
+
+.purchase_page__quantity-input {
+    width: 80px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.purchase_page__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.purchase_page__submit-btn,
+.purchase_page__back-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.purchase_page__submit-btn {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+.purchase_page__submit-btn:disabled {
+    background: #9bbcf5;
+    cursor: not-allowed;
+}
+
+.purchase_page__back-btn {
+    background: #6c757d;
+    color: #ffffff;
+}
