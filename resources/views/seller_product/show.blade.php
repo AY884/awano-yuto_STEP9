@@ -30,7 +30,7 @@
     <div class="product_show__actions">
         <a href="{{ route('products.edit', $product->id) }}" class="product_show__edit-btn">編集</a>
 
-        <form action="{{ route('products.destroy', $product->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
+        <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="js-confirm-form" data-confirm-message="本当に削除しますか？">
             @csrf
             @method('DELETE')
             <button type="submit" class="product_show__delete-btn">削除する</button>

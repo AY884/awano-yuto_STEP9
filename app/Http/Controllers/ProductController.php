@@ -25,22 +25,20 @@ class ProductController extends Controller
             'image' => 'required|image',
         ]);
 
-        //DB保存
-        $product = new Product();
-        $product->user_id = auth()->id();
-        $product->company_id = auth()->user()->company_id;
-        $product->product_name = $request->input('product_name');
-        $product->price = $request->input('price');
-        $product->description = $request->input('description');
-        $product->stock = $request->input('stock');
-
-        //画像保存
+        $img_path = null;
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('products', 'public');
-            $product->img_path = $path;
+            $img_path = $request->file('image')->store('products', 'public');
         }
 
-        $product->save();
+        Product::createListing([
+            'user_id' => auth()->id(),
+            'company_id' => auth()->user()->company_id,
+            'product_name' => $request->input('product_name'),
+            'price' => $request->input('price'),
+            'description' => $request->input('description'),
+            'stock' => $request->input('stock'),
+            'img_path' => $img_path,
+        ]);
 
         //登録完了後のリダイレクト
         return redirect()->route('mypage');
@@ -48,7 +46,7 @@ class ProductController extends Controller
 
     public function detail($id)
     {
-        $product = Product::with(['company', 'user.company'])->find($id);
+        $product = Product::findDetail((int) $id);
 
         if (!$product) {
             abort(404);
@@ -73,7 +71,7 @@ class ProductController extends Controller
 
     public function show($id)
     {
-        $product = Product::find($id);
+        $product = Product::findById((int) $id);
         if (!$product || $product->user_id !== auth()->id()) {
             abort(403);
         }
@@ -82,7 +80,7 @@ class ProductController extends Controller
 
     public function edit($id)
     {
-        $product = Product::find($id);
+        $product = Product::findById((int) $id);
         if (!$product || $product->user_id !== auth()->id()) {
             abort(403);
         }
@@ -91,14 +89,13 @@ class ProductController extends Controller
 
     public function destroy($id)
     {
-        $product = Product::find($id);
+        $product = Product::findById((int) $id);
 
         if (!$product || $product->user_id !== auth()->id()) {
             abort(403);
         }
 
-        $product->likes()->delete();
-        $product->delete();
+        $product->deleteWithLikes();
 
         return redirect()->route('mypage')->with('success', '商品を削除しました。');
     }
@@ -117,17 +114,18 @@ class ProductController extends Controller
             'image' => 'nullable|image',
         ]);
 
-        $product->product_name = $validated['product_name'];
-        $product->price = $validated['price'];
-        $product->description = $validated['description'];
-        $product->stock = $validated['stock'];
+        $product_data = [
+            'product_name' => $validated['product_name'],
+            'price' => $validated['price'],
+            'description' => $validated['description'],
+            'stock' => $validated['stock'],
+        ];
 
         if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('products', 'public');
-            $product->img_path = $path;
+            $product_data['img_path'] = $request->file('image')->store('products', 'public');
         }
 
-        $product->save();
+        $product->updateListing($product_data);
 
         return redirect()->route('products.show', $product->id)->with('success', '商品を編集しました。');
     }

@@ -30,7 +30,7 @@
             </div>
         @endif
 
-        <form action="{{ route('purchase.store', $product->id) }}" method="POST" class="purchase_page__form" onsubmit="return confirm('購入しますか？');">
+        <form action="{{ route('purchase.store', $product->id) }}" method="POST" class="purchase_page__form js-confirm-form" data-confirm-message="購入しますか？">
             @csrf
 
             <div class="purchase_page__quantity-box">

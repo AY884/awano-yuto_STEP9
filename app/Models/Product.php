@@ -31,10 +31,48 @@ class Product extends Model
         return $this->hasMany(Like::class);
     }
 
-    /* 在庫数を減らす */
-    public static function decreaseStock(int $productId, int $quantity): void
+    public static function findById(int $product_id): ?self
     {
-        static::where('id', $productId)->decrement('stock', $quantity);
+        return static::find($product_id);
+    }
+
+    public static function findDetail(int $product_id): ?self
+    {
+        return static::with(['company', 'user.company'])->find($product_id);
+    }
+
+    public function loadCompanyInfo(): void
+    {
+        $this->load(['company', 'user.company']);
+    }
+
+    public static function listedByUser(int $user_id)
+    {
+        return static::where('user_id', $user_id)
+            ->orderBy('id', 'asc')
+            ->get();
+    }
+
+    public static function createListing(array $product_data): self
+    {
+        return static::create($product_data);
+    }
+
+    public function updateListing(array $product_data): void
+    {
+        $this->update($product_data);
+    }
+
+    public function deleteWithLikes(): void
+    {
+        $this->likes()->delete();
+        $this->delete();
+    }
+
+    /* 在庫数を減らす */
+    public static function decreaseStock(int $product_id, int $quantity): void
+    {
+        static::where('id', $product_id)->decrement('stock', $quantity);
     }
 
     /**

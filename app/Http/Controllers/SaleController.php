@@ -6,7 +6,6 @@ use App\Models\Product;
 use App\Models\Sale;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class SaleController extends Controller
 {
@@ -15,7 +14,7 @@ class SaleController extends Controller
      */
     public function create(Product $product)
     {
-        $product->load(['company', 'user.company']);
+        $product->loadCompanyInfo();
 
         return view('buyer_product.purchase', [
             'product' => $product,
@@ -57,20 +56,7 @@ class SaleController extends Controller
                 ->withErrors(['quantity' => '購入個数が残り在庫数を超えています。']);
         }
 
-        //トランザクション処理で在庫の矛盾を防ぐ
-        //function () { ... }（無名関数 / クロージャー）は、自分の外で作られた変数をそのままでは使えません。
-        //そのため、use ($product, $purchase_quantity) と書くことで、外にある対象商品（$product）と購入個数（$purchase_quantity）を関数の中へ持ち込めるようにしている。
-        DB::transaction(function () use ($product, $purchase_quantity) {
-            //Product モデルに用意された decreaseStock メソッドを呼び出し、
-            //「どの商品（$product->id）の在庫を、いくつ（$purchase_quantity）減らすか」を渡して在庫を減らしている
-            Product::decreaseStock($product->id, $purchase_quantity);
-
-            Sale::createSaleRecord([
-                'user_id'    => Auth::id(),
-                'product_id' => $product->id,
-                'quantity'   => $purchase_quantity,
-            ]);
-        });
+        Sale::purchase(Auth::id(), $product, $purchase_quantity);
 
         return redirect()
             ->route('index') // 商品一覧のルート名に合わせる

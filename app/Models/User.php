@@ -31,6 +31,11 @@ class User extends Authenticatable
         return $this->belongsTo(Company::class);
     }
 
+    public function updateAccount(array $account_data): void
+    {
+        $this->update($account_data);
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *

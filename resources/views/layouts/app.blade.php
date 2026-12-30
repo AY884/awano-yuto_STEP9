@@ -7,6 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     @stack('styles')
 </head>
+
 <body>
     <header class="border-bottom py-3 mb-4">
         <div class="container d-flex justify-content-between align-items-center">
@@ -58,5 +59,6 @@
             <p class="text-muted mb-0">&copy; 2024 Company, Inc.</p>
         </div>
     </footer>
+    @vite(['resources/js/app.js'])
 </body>
 </html>
