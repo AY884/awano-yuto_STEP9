@@ -2,6 +2,13 @@
 
 @section('content')
 <div class="container">
+    {{-- 更新が成功したらメッセージが表示 --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <h2>マイページ</h2>
 
     {{-- 上部：ログインユーザ情報 --}}

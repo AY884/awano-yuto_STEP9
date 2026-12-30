@@ -7,6 +7,13 @@
 
 @section('content')
 <div class="product_show">
+{{-- 変更が成功したらメッセージが表示 --}}
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <h2 class="product_show__title">出品商品詳細</h2>
 
     <div>

@@ -41,7 +41,7 @@ class ProductController extends Controller
         ]);
 
         //登録完了後のリダイレクト
-        return redirect()->route('mypage');
+        return redirect()->route('mypage')->with('success', '商品を登録しました。');
     }
 
     public function detail($id)
